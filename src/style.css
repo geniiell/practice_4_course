@@ -1,5 +1,9 @@
 /* src/style.css - Зелено-золота тема */
-
+.container {
+  max-width: 95%; /* Займає 95% ширини екрану - тепер точно будуть широкі */
+  margin: 40px auto;
+  padding: 0 20px;
+}
 body {
   font-family: 'Georgia', 'Times New Roman', serif; /* Більш "книжковий" шрифт */
   background-color: #f4f7f4; /* Дуже світлий зеленуватий відтінок */
@@ -69,12 +73,13 @@ h1 {
 .post-card {
   background: white;
   border-radius: 15px;
-  padding: 40px; /* Більше повітря всередині */
-  margin-bottom: 40px; /* Більше відстані між постами */
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* Глибока тінь */
+  padding: 60px; 
+  margin-bottom: 40px; 
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08); 
   border: 1px solid #e0e0e0;
-  border-left: 8px solid #d4af37; /* Широка золота смуга зліва */
-  transition: transform 0.3s ease;
+  border-left: 8px solid #d4af37;
+  width: 100%; /* Примусово розтягуємо на всю ширину контейнера */
+  box-sizing: border-box; /* Щоб відступи не ламали ширину */
 }
 
 .post-card:hover {
