@@ -153,3 +153,27 @@ footer {
   margin-top: 60px;
   font-size: 1.1rem;
 }
+/* src/style.css (додай в кінець) */
+
+/* Стилі для пошуку */
+.search-wrapper {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+#search-input {
+  width: 100%;
+  max-width: 600px;
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  border: 2px solid #d4af37; /* Золота рамка */
+  border-radius: 30px;
+  outline: none;
+  color: #1b4d3e; /* Зелений текст */
+  background-color: #fff;
+  transition: box-shadow 0.3s;
+}
+
+#search-input:focus {
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); /* Золоте світіння */
+}
