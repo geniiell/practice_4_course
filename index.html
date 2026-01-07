@@ -2,38 +2,119 @@
 <html lang="uk">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Мій Блог | Blog Platform</title>
+    <title>Green & Gold Blog | Варіант 7</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
   </head>
   <body>
-    <header>
-      <nav class="navbar">
-        <div class="logo">Мій Блог</div>
-        <button id="create-post-btn">Створити допис</button>
-      </nav>
-    </header>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+      <div class="container">
+        <a class="navbar-brand logo" href="#">MyBlog</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <div class="d-flex gap-2">
+                <button id="register-btn" class="btn btn-outline-light">Реєстрація</button>
+                <button id="create-post-btn" class="btn btn-warning fw-bold">Створити допис</button>
+            </div>
+        </div>
+      </div>
+    </nav>
 
-    <main class="container">
-  <h1>Останні дописи</h1>
+    <main class="container my-5">
+      <div id="error-alert" class="alert alert-danger d-none" role="alert"></div>
 
-  <div class="stats-panel">
-    <p>Всього дописів: <span id="total-posts">0</span></p>
-    <p>Загальна кількість переглядів: <span id="total-views">0</span></p>
-  </div>
+      <div class="stats-panel row text-center mb-4 p-3 mx-0">
+        <div class="col-6">Всього дописів: <span id="total-posts">0</span></div>
+        <div class="col-6">Переглядів: <span id="total-views">0</span></div>
+      </div>
 
-  <div class="search-wrapper">
-    <input type="text" id="search-input" placeholder="Пошук дописів за назвою...">
-  </div>
-  
-  <div id="posts-container" class="posts-grid"></div>
-</main>
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+          <input type="text" id="search-input" class="form-control form-control-lg search-input" placeholder="Пошук дописів...">
+        </div>
+      </div>
+      
+      <div id="posts-container" class="row g-4">
+        <div class="text-center py-5">
+            <div class="spinner-border text-success" role="status"></div>
+            <p>Завантаження даних...</p>
+        </div>
+      </div>
 
-    <footer>
-      <p>&copy; 2026 Blog Platform. Студентка Іванченко Анна Русланівна.</p>
+      <div class="pagination-container d-flex justify-content-center gap-3 mt-5 align-items-center">
+        <button id="prev-page" class="btn btn-custom" disabled>← Назад</button>
+        <span id="page-info" class="fw-bold text-success">Сторінка 1</span>
+        <button id="next-page" class="btn btn-custom">Далі →</button>
+      </div>
+    </main>
+
+    <footer class="text-center py-4 mt-auto">
+      <p>&copy; 2026 Blog Platform. Студент ПІБ.</p>
     </footer>
 
+    <div class="modal fade" id="postModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content custom-modal">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="modalPostTitle">Новий допис</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="post-form">
+              <div class="mb-3">
+                <label class="form-label">Заголовок</label>
+                <input type="text" id="post-title" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Текст</label>
+                <textarea id="post-content" class="form-control" rows="5" required></textarea>
+              </div>
+              <div class="text-end">
+                <button type="submit" class="btn btn-success">Зберегти</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content custom-modal">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Реєстрація</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="register-form" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" id="reg-email" class="form-control">
+                <div class="invalid-feedback">Введіть коректний email</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Пароль</label>
+                <input type="password" id="reg-password" class="form-control">
+                <div class="invalid-feedback">Мінімум 6 символів</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Підтвердження</label>
+                <input type="password" id="reg-confirm" class="form-control">
+                <div class="invalid-feedback">Паролі не співпадають</div>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Зареєструватися</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
