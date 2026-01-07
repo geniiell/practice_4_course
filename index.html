@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>blog-platform</title>
+    <title>Мій Блог | Blog Platform</title>
+    <link rel="stylesheet" href="/src/style.css">
   </head>
   <body>
-    <div id="app"></div>
+    <header>
+      <nav class="navbar">
+        <div class="logo">Мій Блог</div>
+        <button id="create-post-btn">Створити допис</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1>Останні дописи</h1>
+      
+      <div id="posts-container" class="posts-grid">
+        <p style="text-align: center; color: gray;">Завантаження...</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Blog Platform. Студент Іванченко Анна Русланівна.</p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
