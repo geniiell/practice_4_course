@@ -7,7 +7,7 @@ body {
   color: #333;
 }
 
-/* Перевизначення Navbar Bootstrap */
+/* Навігація */
 .custom-navbar {
   background-color: #1b4d3e !important;
   border-bottom: 3px solid #d4af37;
@@ -44,7 +44,7 @@ body {
   outline: none;
 }
 
-/* --- КАРТКИ ПОСТІВ (Bootstrap Card Override) --- */
+/* --- КАРТКИ ПОСТІВ --- */
 .post-card {
   height: 100%;
   border: none;

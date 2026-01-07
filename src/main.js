@@ -1,8 +1,8 @@
 // src/main.js
 
 // КОНФІГУРАЦІЯ
-const API_URL = 'https://jsonplaceholder.typicode.com/posts'; // ЗАВДАННЯ 7
-const POSTS_PER_PAGE = 6; // ЗАВДАННЯ 9
+const API_URL = 'https://jsonplaceholder.typicode.com/posts';
+const POSTS_PER_PAGE = 6;
 
 // СТАН ДОДАТКУ
 let state = {
@@ -24,26 +24,61 @@ const prevBtn = document.getElementById("prev-page");
 const nextBtn = document.getElementById("next-page");
 const pageInfo = document.getElementById("page-info");
 
-// Модальні вікна (Bootstrap 5 JS)
+// Авторизація (Елементи)
+const registerBtn = document.getElementById("register-btn");
+const userPanel = document.getElementById("user-panel");
+const userEmailDisplay = document.getElementById("user-email-display");
+const logoutBtn = document.getElementById("logout-btn");
+
+// Модальні вікна (Bootstrap)
 const postModal = new bootstrap.Modal(document.getElementById('postModal'));
 const authModal = new bootstrap.Modal(document.getElementById('authModal'));
 
-// --- 1. ЗАВАНТАЖЕННЯ ДАНИХ (INIT) ---
+
+// ==========================================
+// 1. АВТОРИЗАЦІЯ (Local Storage)
+// ==========================================
+function checkAuth() {
+  const currentUser = localStorage.getItem("currentUser");
+  
+  if (currentUser) {
+    // Юзер увійшов
+    registerBtn.classList.add("d-none");
+    userPanel.classList.remove("d-none");
+    userEmailDisplay.textContent = currentUser;
+  } else {
+    // Юзер не увійшов
+    registerBtn.classList.remove("d-none");
+    userPanel.classList.add("d-none");
+  }
+}
+
+// Подія Виходу
+logoutBtn.addEventListener("click", () => {
+  if (confirm("Вийти з акаунту?")) {
+    localStorage.removeItem("currentUser");
+    checkAuth();
+  }
+});
+
+
+// ==========================================
+// 2. ЗАВАНТАЖЕННЯ ДАНИХ
+// ==========================================
 async function initApp() {
+  checkAuth(); // Перевіряємо, чи юзер залогінений
   setLoading(true);
+  
   try {
-    // ЗАВДАННЯ 10: Перевірка LocalStorage
     const localData = localStorage.getItem('blog_posts');
     
     if (localData) {
-      console.log('Завантажено з LocalStorage');
+      console.log('Дані завантажено з LocalStorage');
       state.posts = JSON.parse(localData);
     } else {
-      // ЗАВДАННЯ 7: Запит до API через Axios
       console.log('Запит до API...');
       const response = await axios.get(API_URL);
       
-      // Додаємо фейкові дані (views, date), яких немає в API
       state.posts = response.data.map(post => ({
         ...post,
         views: Math.floor(Math.random() * 500) + 50,
@@ -56,7 +91,6 @@ async function initApp() {
     state.filteredPosts = [...state.posts];
     render();
   } catch (err) {
-    // ЗАВДАННЯ 8: Обробка помилок
     showError("Помилка завантаження даних! Перевірте інтернет.");
     console.error(err);
   } finally {
@@ -64,17 +98,18 @@ async function initApp() {
   }
 }
 
-// Збереження в LocalStorage
 function saveToLocal() {
   localStorage.setItem('blog_posts', JSON.stringify(state.posts));
   updateStats();
 }
 
-// --- 2. ВІДОБРАЖЕННЯ (RENDER) ---
+
+// ==========================================
+// 3. ВІДОБРАЖЕННЯ (RENDER)
+// ==========================================
 function render() {
   postsContainer.innerHTML = "";
   
-  // ЗАВДАННЯ 9: Логіка Пагінації (slice)
   const start = (state.currentPage - 1) * POSTS_PER_PAGE;
   const end = start + POSTS_PER_PAGE;
   const paginatedPosts = state.filteredPosts.slice(start, end);
@@ -84,7 +119,6 @@ function render() {
     return;
   }
 
-  // Генерація HTML
   const html = paginatedPosts.map(post => `
     <div class="col-md-6 col-lg-4">
       <article class="post-card card h-100">
@@ -123,7 +157,10 @@ function updateStats() {
   totalViewsElem.textContent = state.posts.reduce((acc, p) => acc + (p.views || 0), 0);
 }
 
-// --- 3. ОБРОБКА ПОДІЙ ---
+
+// ==========================================
+// 4. ОБРОБКА ПОДІЙ
+// ==========================================
 
 // Пошук
 searchInput.addEventListener("input", (e) => {
@@ -141,14 +178,14 @@ searchInput.addEventListener("input", (e) => {
 prevBtn.addEventListener("click", () => { if(state.currentPage > 1) { state.currentPage--; render(); }});
 nextBtn.addEventListener("click", () => { state.currentPage++; render(); });
 
-// Кнопки в шапці
+// Кнопки відкриття модалок
 document.getElementById("create-post-btn").addEventListener("click", () => {
   document.getElementById("post-form").reset();
   document.getElementById("post-form").dataset.mode = "create";
   document.getElementById("modalPostTitle").textContent = "Новий допис";
   postModal.show();
 });
-document.getElementById("register-btn").addEventListener("click", () => authModal.show());
+registerBtn.addEventListener("click", () => authModal.show());
 
 // Делегування: Видалення та Редагування
 postsContainer.addEventListener("click", (e) => {
@@ -212,7 +249,7 @@ document.getElementById("post-form").addEventListener("submit", (e) => {
   postModal.hide();
 });
 
-// Форма Реєстрації (Валідація)
+// Форма Реєстрації (Валідація + Вхід)
 document.getElementById("register-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const email = document.getElementById("reg-email");
@@ -233,9 +270,14 @@ document.getElementById("register-form").addEventListener("submit", (e) => {
   }
 
   if (isValid) {
-    alert("Успішно!");
+    // ЗБЕРІГАЄМО ЮЗЕРА
+    localStorage.setItem("currentUser", email.value);
+    
+    alert("Успішна реєстрація! Ви увійшли в систему.");
     authModal.hide();
     e.target.reset();
+    
+    checkAuth(); // Оновлюємо інтерфейс
   }
 });
 

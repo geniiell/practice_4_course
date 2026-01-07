@@ -15,10 +15,18 @@
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
+        
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-            <div class="d-flex gap-2">
+            <div class="d-flex gap-3 align-items-center">
+                
                 <button id="register-btn" class="btn btn-outline-light">Реєстрація</button>
-                <button id="create-post-btn" class="btn btn-warning fw-bold">Створити допис</button>
+                
+                <div id="user-panel" class="d-none d-flex gap-2 align-items-center">
+                    <span class="text-white fw-bold">Привіт, <span id="user-email-display"></span></span>
+                    <button id="logout-btn" class="btn btn-sm btn-outline-warning">Вихід</button>
+                </div>
+
+                <button id="create-post-btn" class="btn btn-warning fw-bold text-dark">Створити допис</button>
             </div>
         </div>
       </div>
@@ -93,7 +101,7 @@
             <form id="register-form" novalidate>
               <div class="mb-3">
                 <label class="form-label">Email</label>
-                <input type="email" id="reg-email" class="form-control">
+                <input type="email" id="reg-email" class="form-control" placeholder="name@example.com">
                 <div class="invalid-feedback">Введіть коректний email</div>
               </div>
               <div class="mb-3">
